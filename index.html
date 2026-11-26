@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMed — Smart Symptom-Based Medicine Dispenser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
+        </span>
+        <span class="brand-text">Auto<strong>Med</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#simulator">Dispenser</a>
+        <a href="#physics">Physics</a>
+        <a href="#hardware">Materials</a>
+        <a href="#procedure">Build &amp; Timeline</a>
+        <a href="#team">Team</a>
+      </nav>
+      <a href="#simulator" class="btn btn-sm btn-primary">Launch Dispenser</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Presidential School in Bukhara &bull; Physics Project &bull; Group 3</div>
+          <h1>Smart Symptom-Based Medicine Dispenser &amp; Dosage Alert System</h1>
+          <p class="hero-subtitle">
+            AutoMed pairs an Arduino/ESP32-powered helical vending machine with a companion web interface and Telegram bot—analyzing symptoms, displaying safe usage guidelines, dispensing labeled mock remedy boxes, and scheduling dosage reminders.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">Try Interactive Dispenser</a>
+            <a href="#physics" class="btn btn-secondary">Explore Physics Concepts</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value">5</span>
+              <span class="stat-label">Cambridge Physics Principles</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">2.4 GHz</span>
+              <span class="stat-label">Wi-Fi / Serial Control</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Group 3 Engineers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="status-bar">
+            <span class="dot dot-green"></span>
+            <span>ESP32 / Arduino Controller Ready</span>
+            <span class="badge-demo">School Demo</span>
+          </div>
+          <div class="mini-flow">
+            <div class="flow-step">
+              <div class="flow-num">01</div>
+              <div>
+                <strong>Symptom Input</strong>
+                <p>User selects symptoms on the companion web app or Telegram bot.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">02</div>
+              <div>
+                <strong>Safety &amp; Dosage Check</strong>
+                <p>Displays meal timing, water intake, and daily dosage limits.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">03</div>
+              <div>
+                <strong>Motor-Driven Dispense</strong>
+                <p>Servo rotates helical coil (&tau; = F &times; d) to drop the mock packet.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">04</div>
+              <div>
+                <strong>Automated Dose Alerts</strong>
+                <p>Scheduled reminders notify the user when the next dose is due.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dispenser & Companion Web App -->
+    <section id="simulator" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Companion Web Interface</span>
+          <h2>Interactive Symptom Checker &amp; Dispenser Simulator</h2>
+          <p>Select your current symptoms below to get a mock over-the-counter recommendation, review safety guidelines, and trigger the simulated Arduino dispensing mechanism.</p>
+        </div>
+
+        <div class="disclaimer-banner" role="note">
+          <strong>School Demonstration Notice:</strong> All medications shown are safe, labeled mock medicine boxes for the Presidential School in Bukhara Physics Project. This interface demonstrates hardware-software integration and is not medical advice.
+        </div>
+
+        <div class="sim-grid">
+          <!-- Left: Companion App -->
+          <div class="panel app-panel">
+            <div class="panel-head">
+              <h3>1. Select Symptoms</h3>
+              <span class="mono-tag" id="selected-slot-tag">Slot: --</span>
+            </div>
+
+            <div class="symptom-grid" id="symptom-grid" role="radiogroup" aria-label="Symptom categories">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="guideline-box" id="guideline-box">
+              <div class="guideline-empty">
+                Select a symptom above to view the recommended mock remedy and safety guidelines.
+              </div>
+            </div>
+
+            <div class="app-actions">
+              <button type="button" id="dispense-btn" class="btn btn-primary btn-full" disabled>
+                Confirm &amp; Dispense Packet
+              </button>
+            </div>
+
+            <div class="reminder-box" id="reminder-box" hidden>
+              <div class="reminder-icon" aria-hidden="true">&#128276;</div>
+              <div>
+                <strong>Telegram / Web Dosage Alert Scheduled</strong>
+                <p id="reminder-text">Next dose reminder set.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Vending Machine & Physics Telemetry -->
+          <div class="panel machine-panel">
+            <div class="panel-head">
+              <h3>2. AutoMed Hardware &amp; Physics Simulation</h3>
+              <span class="status-pill" id="machine-status">Idle</span>
+            </div>
+
+            <div class="vending-stage">
+              <svg id="vending-svg" viewBox="0 0 380 340" class="vending-svg" aria-label="AutoMed vending machine diagram">
+                <!-- Cabinet Outer Frame -->
+                <rect x="20" y="12" width="340" height="316" rx="14" fill="#0f172a" stroke="#334155" stroke-width="3" />
+                <!-- Glass Window -->
+                <rect x="38" y="28" width="215" height="195" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+
+                <!-- Shelf 1 -->
+                <line x1="44" y1="115" x2="247" y2="115" stroke="#64748b" stroke-width="3" />
+                <!-- Shelf 2 -->
+                <line x1="44" y1="195" x2="247" y2="195" stroke="#64748b" stroke-width="3" />
+
+                <!-- 4 Compartments with Helical Coils & Mock Boxes -->
+                <g class="slot" data-slot="A1">
+                  <rect x="55" y="54" width="70" height="56" rx="4" fill="#0f172a" opacity="0.55" />
+                  <path d="M62 84 Q70 72 78 84 T94 84 T110 84" fill="none" stroke="#94a3b8" stroke-width="2.5" class="coil" id="coil-A1" />
+                  <rect x="74" y="64" width="38" height="44" rx="4" fill="#38bdf8" class="med-box" id="box-A1" />
+                  <text x="93" y="90" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">A1</text>
+                </g>
+
+                <g class="slot" data-slot="A2">
+                  <rect x="155" y="54" width="70" height="56" rx="4" fill="#0f172a" opacity="0.55" />
+                  <path d="M162 84 Q170 72 178 84 T194 84 T210 84" fill="none" stroke="#94a3b8" stroke-width="2.5" class="coil" id="coil-A2" />
+                  <rect x="174" y="64" width="38" height="44" rx="4" fill="#34d399" class="med-box" id="box-A2" />
+                  <text x="193" y="90" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">A2</text>
+                </g>
+
+                <g class="slot" data-slot="B1">
+                  <rect x="55" y="134" width="70" height="56" rx="4" fill="#0f172a" opacity="0.55" />
+                  <path d="M62 164 Q70 152 78 164 T94 164 T110 164" fill="none" stroke="#94a3b8" stroke-width="2.5" class="coil" id="coil-B1" />
+                  <rect x="74" y="144" width="38" height="44" rx="4" fill="#fbbf24" class="med-box" id="box-B1" />
+                  <text x="93" y="170" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">B1</text>
+                </g>
+
+                <g class="slot" data-slot="B2">
+                  <rect x="155" y="134" width="70" height="56" rx="4" fill="#0f172a" opacity="0.55" />
+                  <path d="M162 164 Q170 152 178 164 T194 164 T210 164" fill="none" stroke="#94a3b8" stroke-width="2.5" class="coil" id="coil-B2" />
+                  <rect x="174" y="144" width="38" height="44" rx="4" fill="#a78bfa" class="med-box" id="box-B2" />
+                  <text x="193" y="170" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">B2</text>
+                </g>
+
+                <!-- Falling Packet (animated) -->
+                <rect id="falling-packet" x="125" y="90" width="36" height="42" rx="5" fill="#38bdf8" opacity="0" />
+
+                <!-- Angled Delivery Chute & Collection Bay -->
+                <path d="M44 236 L247 236 L232 296 L59 296 Z" fill="#020617" stroke="#475569" stroke-width="2" />
+                <line x1="50" y1="242" x2="240" y2="274" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" opacity="0.5" />
+                <text x="145" y="286" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">COLLECTION BAY</text>
+
+                <!-- Right Control Panel: ESP32 / Arduino + Wi-Fi -->
+                <rect x="268" y="28" width="76" height="195" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2" />
+                <text x="306" y="50" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">ESP32 / UNO</text>
+                <rect x="281" y="62" width="50" height="36" rx="4" fill="#0ea5e9" opacity="0.2" stroke="#38bdf8" />
+                <text x="306" y="84" text-anchor="middle" fill="#38bdf8" font-size="9" id="svg-lcd">READY</text>
+
+                <!-- Wi-Fi Signal Waves -->
+                <circle cx="306" cy="130" r="5" fill="#38bdf8" id="wifi-dot" />
+                <path d="M294 122 A16 16 0 0 1 318 122" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.35" id="wifi-w1" />
+                <path d="M287 114 A26 26 0 0 1 325 114" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.25" id="wifi-w2" />
+                <text x="306" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">2.4 GHz</text>
+
+                <!-- 5V Power Indicator -->
+                <rect x="281" y="170" width="50" height="34" rx="4" fill="#0f172a" stroke="#334155" />
+                <text x="306" y="185" text-anchor="middle" fill="#94a3b8" font-size="8">5V DC</text>
+                <text x="306" y="197" text-anchor="middle" fill="#34d399" font-size="9" id="svg-power">0.0 W</text>
+              </svg>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="tele-item">
+                <span class="tele-label">Signal (2.4 GHz)</span>
+                <span class="tele-val" id="tele-signal">Standby</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-label">Motor Force (F = BIL)</span>
+                <span class="tele-val" id="tele-force">0.00 N</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-label">Coil Torque (&tau; = F&times;d)</span>
+                <span class="tele-val" id="tele-torque">0.00 N&middot;m</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-label">Drop Energy (mgh &rarr; &frac12;mv&sup2;)</span>
+                <span class="tele-val" id="tele-energy">0.00 J</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physics Concepts -->
+    <section id="physics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Cambridge IGCSE / AS / A Level Physics</span>
+          <h2>Physics Principles Behind AutoMed</h2>
+          <p>Every stage of AutoMed's operation—from wireless command reception to gravity-assisted delivery—demonstrates core Physics laws.</p>
+        </div>
+
+        <div class="physics-grid">
+          <article class="card">
+            <div class="formula-badge">F = BIL</div>
+            <h3>1. Electromagnetism &amp; Motor Effect</h3>
+            <p>Electric current flowing through the armature coils of the servo or DC motors inside a permanent magnetic field generates a magnetic force, producing rotational motion to drive the dispensing mechanism.</p>
+          </article>
+
+          <article class="card">
+            <div class="formula-badge">&tau; = F &times; d</div>
+            <h3>2. Classical Mechanics, Torque &amp; Friction</h3>
+            <p>The rotating motor shaft applies torque to a helical spiral coil, overcoming static and kinetic friction between the shelf and the medicine packet to advance it toward the drop edge.</p>
+          </article>
+
+          <article class="card">
+            <div class="formula-badge">E<sub>p</sub> = mgh &rarr; E<sub>k</sub> = &frac12;mv&sup2;</div>
+            <h3>3. Kinematics &amp; Energy Transfer</h3>
+            <p>As the packet leaves the shelf, gravitational potential energy converts into kinetic energy during free fall and sliding down the angled delivery chute into the collection bay.</p>
+          </article>
+
+          <article class="card">
+            <div class="formula-badge">P = VI</div>
+            <h3>4. DC Electrical Circuits &amp; Power</h3>
+            <p>A regulated 5V DC supply distributes electrical energy with voltage regulation, current control, and power dissipation across the microcontroller, motor driver, and actuator circuits.</p>
+          </article>
+
+          <article class="card">
+            <div class="formula-badge">2.4 GHz Wi-Fi</div>
+            <h3>5. Electromagnetic Waves &amp; Signals</h3>
+            <p>High-frequency radio waves and serial electrical pulses transmit digital control signals from the user's smartphone or laptop interface to the Arduino/ESP32 microcontroller.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials & Hardware -->
+    <section id="hardware" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Bill of Materials</span>
+          <h2>Hardware &amp; Fabrication Resources</h2>
+          <p>Safe, accessible components used to construct the physical prototype and companion software.</p>
+        </div>
+
+        <div class="materials-grid">
+          <div class="mat-card">
+            <h4>Electronics &amp; Actuators</h4>
+            <ul>
+              <li>Arduino Uno (or ESP32) microcontroller</li>
+              <li>Continuous-rotation servo motors (SG90 / MG996R) or DC gear motors + driver</li>
+              <li>Breadboard, jumper wires, USB data/power cable</li>
+              <li>Regulated 5V DC power supply or battery pack</li>
+            </ul>
+          </div>
+          <div class="mat-card">
+            <h4>Mechanical Housing &amp; Mock Remedies</h4>
+            <ul>
+              <li>Sturdy cardboard, foam board, or acrylic sheets for cabinet &amp; angled chute</li>
+              <li>Rigid metal wire formed into helical dispensing coils (or pushers)</li>
+              <li>Safe, empty mock medicine boxes labeled by symptom category</li>
+            </ul>
+          </div>
+          <div class="mat-card">
+            <h4>Software &amp; Fabrication Tools</h4>
+            <ul>
+              <li>Laptop &amp; smartphone for Arduino IDE and hosting Telegram bot / web app</li>
+              <li>Tinkercad Circuits &amp; Blender for 3D animation and simulation</li>
+              <li>Ruler, utility knife, hot glue gun, and multimeter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Procedure & Timeline -->
+    <section id="procedure" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="section-header left">
+              <span class="eyebrow">Engineering Workflow</span>
+              <h2>7-Step Build Procedure</h2>
+            </div>
+            <ol class="steps-list">
+              <li><strong>System Design:</strong> Sketch cabinet layout, helical coil dimensions, angled chute, and circuit schematic.</li>
+              <li><strong>Cabinet Construction:</strong> Cut and assemble the outer frame, dividers, and collection chute.</li>
+              <li><strong>Dispensing Mechanism:</strong> Form rigid wire into helical coils, attach to motor horns, and mount behind each slot.</li>
+              <li><strong>Electronics Integration:</strong> Wire Arduino/ESP32, motors, driver, and 5V supply with common ground.</li>
+              <li><strong>Software &amp; Bot Development:</strong> Program motor rotation timing and build the Telegram bot &amp; web interface.</li>
+              <li><strong>Calibration &amp; Safety Testing:</strong> Test dispensing reliability, drop clearance, and alert accuracy with mock boxes.</li>
+              <li><strong>Optimization:</strong> Fine-tune rotation duration, coil pitch, and chute angle to prevent jamming.</li>
+            </ol>
+          </div>
+
+          <div>
+            <div class="section-header left">
+              <span class="eyebrow">Milestones</span>
+              <h2>Project Schedule</h2>
+            </div>
+            <div class="timeline">
+              <div class="tl-item done">
+                <span class="tl-date">October 28</span>
+                <div>
+                  <strong>Proposal Submission</strong>
+                  <p>Submitted to Mr. Tom &amp; Mr. Ikhtiyar &mdash; <em>Completed</em></p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-date">November 10</span>
+                <div>
+                  <strong>30% Project Milestone</strong>
+                  <p>Mr. Tom's Office &mdash; Cabinet &amp; basic circuit</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-date">November 24</span>
+                <div>
+                  <strong>60% Project Milestone</strong>
+                  <p>Mr. Tom's Office &mdash; Dispensing mechanism &amp; software</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-date">December 3</span>
+                <div>
+                  <strong>100% Project Submission</strong>
+                  <p>Mr. Tom's Office &mdash; Full prototype &amp; simulation</p>
+                </div>
+              </div>
+              <div class="tl-item highlight">
+                <span class="tl-date">January 12</span>
+                <div>
+                  <strong>Final Presentation</strong>
+                  <p>Amphitheatre &mdash; Live demo to 10-judge panel</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Presidential School in Bukhara</span>
+          <h2>Group 3 Team Members</h2>
+          <p>Designed, engineered, and presented by Group 3 for the Cambridge Physics Project.</p>
+        </div>
+        <div class="team-grid">
+          <div class="member-card"><span class="avatar">AP</span><strong>Abbos Pulatov</strong></div>
+          <div class="member-card"><span class="avatar">MT</span><strong>Muhammadali To&rsquo;raev</strong></div>
+          <div class="member-card"><span class="avatar">RR</span><strong>Rukhsora Ramazonova</strong></div>
+          <div class="member-card"><span class="avatar">UI</span><strong>Umidjon Iskandarov</strong></div>
+          <div class="member-card"><span class="avatar">NS</span><strong>Nurjahon Shodiyev</strong></div>
+          <div class="member-card"><span class="avatar">SA</span><strong>Sardor Arslonov</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>AutoMed</strong> &mdash; Presidential School in Bukhara &bull; Group 3 Physics Project</p>
+      <p class="footer-note">Built for educational demonstration using safe mock medicine boxes.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
