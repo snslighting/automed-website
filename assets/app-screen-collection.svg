@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" role="img" aria-labelledby="title desc">
   <title id="title">AutoMed medicine collection app screen</title>
   <desc id="desc">Illustrative mobile app screen showing a prompt to collect a medicine pack from a dispenser.</desc>
-  <rect x="7" y="7" width="346" height="706" rx="43" fill="#142C4B"/>
-  <rect x="17" y="17" width="326" height="686" rx="35" fill="#F8FAF5"/>
-  <rect x="137" y="24" width="86" height="16" rx="8" fill="#142C4B"/>
-  <text x="39" y="68" fill="#142C4B" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
-  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#142C4B" stroke-width="2" stroke-linecap="round"/>
-  <path d="M46 115h-8m0 0 9-9m-9 9 9 9" fill="none" stroke="#142C4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="67" y="120" fill="#142C4B" font-family="Arial,sans-serif" font-size="16" font-weight="700">Collection</text>
-  <text x="38" y="180" fill="#2458E8" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">YOUR NEXT STEP</text>
-  <text x="38" y="218" fill="#142C4B" font-family="Arial,sans-serif" font-size="28" font-weight="700">Ready to collect.</text>
-  <text x="38" y="249" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">Follow the kiosk prompt to collect</text>
-  <text x="38" y="268" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">your mock demonstration pack.</text>
-  <rect x="36" y="300" width="288" height="261" rx="18" fill="#DCEAF5"/>
-  <ellipse cx="180" cy="535" rx="89" ry="11" fill="#142C4B" opacity=".12"/>
-  <rect x="112" y="329" width="136" height="191" rx="16" fill="#F8FAF5" stroke="#142C4B" stroke-width="5"/>
-  <path d="M112 345c0-9 7-16 16-16h104c9 0 16 7 16 16v18H112v-18Z" fill="#DFF274" stroke="#142C4B" stroke-width="5"/>
-  <path d="M112 361h136" stroke="#142C4B" stroke-width="4"/>
-  <rect x="131" y="382" width="98" height="69" rx="9" fill="#142C4B"/>
-  <rect x="138" y="389" width="84" height="55" rx="5" fill="#E7F1EB"/>
-  <text x="180" y="411" text-anchor="middle" fill="#142C4B" font-family="Arial,sans-serif" font-size="9" font-weight="700">AUTOMED</text>
-  <text x="180" y="429" text-anchor="middle" fill="#2458E8" font-family="Arial,sans-serif" font-size="9" font-weight="700">COLLECT BELOW</text>
-  <rect x="137" y="469" width="86" height="29" rx="14" fill="#142C4B"/>
-  <rect x="157" y="475" width="48" height="15" rx="4" fill="#F26E4F"/>
-  <path d="M111 510h138" stroke="#142C4B" stroke-width="5" stroke-linecap="round"/>
-  <rect x="36" y="582" width="288" height="56" rx="13" fill="#FFFFFF" stroke="#DAE2DA"/>
-  <circle cx="62" cy="610" r="12" fill="#DFF274"/>
-  <path d="m57 610 4 4 7-8" fill="none" stroke="#142C4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="84" y="606" fill="#142C4B" font-family="Arial,sans-serif" font-size="12" font-weight="700">Kiosk collection prompt</text>
-  <text x="84" y="623" fill="#526A7F" font-family="Arial,sans-serif" font-size="10">Illustrative status only</text>
-  <text x="180" y="675" text-anchor="middle" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
+  <rect x="7" y="7" width="346" height="706" rx="43" fill="#17384F"/>
+  <rect x="17" y="17" width="326" height="686" rx="35" fill="#FFFFFF"/>
+  <rect x="137" y="24" width="86" height="16" rx="8" fill="#17384F"/>
+  <text x="39" y="68" fill="#17384F" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
+  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#17384F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 115h-8m0 0 9-9m-9 9 9 9" fill="none" stroke="#17384F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="67" y="120" fill="#17384F" font-family="Arial,sans-serif" font-size="16" font-weight="700">Collection</text>
+  <text x="38" y="180" fill="#1D6AAC" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">YOUR NEXT STEP</text>
+  <text x="38" y="218" fill="#17384F" font-family="Arial,sans-serif" font-size="28" font-weight="700">Ready to collect.</text>
+  <text x="38" y="249" fill="#506B7D" font-family="Arial,sans-serif" font-size="13">Follow the kiosk prompt to collect</text>
+  <text x="38" y="268" fill="#506B7D" font-family="Arial,sans-serif" font-size="13">your mock demonstration pack.</text>
+  <rect x="36" y="300" width="288" height="261" rx="18" fill="#DCEEF4"/>
+  <ellipse cx="180" cy="535" rx="89" ry="11" fill="#17384F" opacity=".12"/>
+  <rect x="112" y="329" width="136" height="191" rx="16" fill="#FFFFFF" stroke="#17384F" stroke-width="5"/>
+  <path d="M112 345c0-9 7-16 16-16h104c9 0 16 7 16 16v18H112v-18Z" fill="#DDF1E6" stroke="#17384F" stroke-width="5"/>
+  <path d="M112 361h136" stroke="#17384F" stroke-width="4"/>
+  <rect x="131" y="382" width="98" height="69" rx="9" fill="#17384F"/>
+  <rect x="138" y="389" width="84" height="55" rx="5" fill="#EAF5EF"/>
+  <text x="180" y="411" text-anchor="middle" fill="#17384F" font-family="Arial,sans-serif" font-size="9" font-weight="700">AUTOMED</text>
+  <text x="180" y="429" text-anchor="middle" fill="#1D6AAC" font-family="Arial,sans-serif" font-size="9" font-weight="700">COLLECT BELOW</text>
+  <rect x="137" y="469" width="86" height="29" rx="14" fill="#17384F"/>
+  <rect x="157" y="475" width="48" height="15" rx="4" fill="#16784F"/>
+  <path d="M111 510h138" stroke="#17384F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="36" y="582" width="288" height="56" rx="13" fill="#FFFFFF" stroke="#D7E2E9"/>
+  <circle cx="62" cy="610" r="12" fill="#DDF1E6"/>
+  <path d="m57 610 4 4 7-8" fill="none" stroke="#17384F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="606" fill="#17384F" font-family="Arial,sans-serif" font-size="12" font-weight="700">Kiosk collection prompt</text>
+  <text x="84" y="623" fill="#506B7D" font-family="Arial,sans-serif" font-size="10">Illustrative status only</text>
+  <text x="180" y="675" text-anchor="middle" fill="#556B78" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
 </svg>

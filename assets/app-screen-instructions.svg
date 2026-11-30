@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" role="img" aria-labelledby="title desc">
   <title id="title">AutoMed prescription instructions app screen</title>
   <desc id="desc">Illustrative mobile app screen showing instructions connected to a prescription.</desc>
-  <rect x="7" y="7" width="346" height="706" rx="43" fill="#142C4B"/>
-  <rect x="17" y="17" width="326" height="686" rx="35" fill="#F8FAF5"/>
-  <rect x="137" y="24" width="86" height="16" rx="8" fill="#142C4B"/>
-  <text x="39" y="68" fill="#142C4B" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
-  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#142C4B" stroke-width="2" stroke-linecap="round"/>
-  <path d="M46 115h-8m0 0 9-9m-9 9 9 9" fill="none" stroke="#142C4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="67" y="120" fill="#142C4B" font-family="Arial,sans-serif" font-size="16" font-weight="700">Your prescription</text>
-  <circle cx="306" cy="114" r="17" fill="#E6ECE8"/>
-  <circle cx="306" cy="109" r="4" fill="#526A7F"/>
-  <path d="M298 120c2-7 14-7 16 0" fill="none" stroke="#526A7F" stroke-width="2" stroke-linecap="round"/>
-  <text x="38" y="180" fill="#2458E8" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">PRESCRIPTION DETAILS</text>
-  <text x="38" y="218" fill="#142C4B" font-family="Arial,sans-serif" font-size="27" font-weight="700">Your directions,</text>
-  <text x="38" y="250" fill="#142C4B" font-family="Arial,sans-serif" font-size="27" font-weight="700">kept together.</text>
-  <text x="38" y="281" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">Review the information supplied</text>
-  <text x="38" y="300" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">with your prescription.</text>
-  <rect x="36" y="330" width="288" height="202" rx="16" fill="#FFFFFF" stroke="#DAE2DA"/>
-  <rect x="52" y="347" width="38" height="38" rx="11" fill="#DFF274"/>
-  <path d="M69 356v20m-10-10h20" stroke="#142C4B" stroke-width="3" stroke-linecap="round"/>
-  <text x="103" y="362" fill="#142C4B" font-family="Arial,sans-serif" font-size="13" font-weight="700">From your prescription</text>
-  <text x="103" y="381" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">Illustrative sample details</text>
-  <path d="M52 407h256" stroke="#E1E7E1"/>
-  <text x="53" y="432" fill="#2458E8" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">HOW TO TAKE IT</text>
-  <text x="53" y="456" fill="#142C4B" font-family="Arial,sans-serif" font-size="13" font-weight="700">Follow the directions provided</text>
-  <text x="53" y="475" fill="#142C4B" font-family="Arial,sans-serif" font-size="13" font-weight="700">by your prescribing professional.</text>
-  <text x="53" y="504" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">Always check the medicine label.</text>
-  <rect x="36" y="550" width="288" height="62" rx="13" fill="#E7F1EB"/>
-  <circle cx="62" cy="581" r="11" fill="#2458E8"/>
+  <rect x="7" y="7" width="346" height="706" rx="43" fill="#17384F"/>
+  <rect x="17" y="17" width="326" height="686" rx="35" fill="#FFFFFF"/>
+  <rect x="137" y="24" width="86" height="16" rx="8" fill="#17384F"/>
+  <text x="39" y="68" fill="#17384F" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
+  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#17384F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 115h-8m0 0 9-9m-9 9 9 9" fill="none" stroke="#17384F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="67" y="120" fill="#17384F" font-family="Arial,sans-serif" font-size="16" font-weight="700">Your prescription</text>
+  <circle cx="306" cy="114" r="17" fill="#E7F1F4"/>
+  <circle cx="306" cy="109" r="4" fill="#506B7D"/>
+  <path d="M298 120c2-7 14-7 16 0" fill="none" stroke="#506B7D" stroke-width="2" stroke-linecap="round"/>
+  <text x="38" y="180" fill="#1D6AAC" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">PRESCRIPTION DETAILS</text>
+  <text x="38" y="218" fill="#17384F" font-family="Arial,sans-serif" font-size="27" font-weight="700">Your directions,</text>
+  <text x="38" y="250" fill="#17384F" font-family="Arial,sans-serif" font-size="27" font-weight="700">kept together.</text>
+  <text x="38" y="281" fill="#506B7D" font-family="Arial,sans-serif" font-size="13">Review the information supplied</text>
+  <text x="38" y="300" fill="#506B7D" font-family="Arial,sans-serif" font-size="13">with your prescription.</text>
+  <rect x="36" y="330" width="288" height="202" rx="16" fill="#FFFFFF" stroke="#D7E2E9"/>
+  <rect x="52" y="347" width="38" height="38" rx="11" fill="#DDF1E6"/>
+  <path d="M69 356v20m-10-10h20" stroke="#17384F" stroke-width="3" stroke-linecap="round"/>
+  <text x="103" y="362" fill="#17384F" font-family="Arial,sans-serif" font-size="13" font-weight="700">From your prescription</text>
+  <text x="103" y="381" fill="#556B78" font-family="Arial,sans-serif" font-size="10">Illustrative sample details</text>
+  <path d="M52 407h256" stroke="#E7F1F4"/>
+  <text x="53" y="432" fill="#1D6AAC" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">HOW TO TAKE IT</text>
+  <text x="53" y="456" fill="#17384F" font-family="Arial,sans-serif" font-size="13" font-weight="700">Follow the directions provided</text>
+  <text x="53" y="475" fill="#17384F" font-family="Arial,sans-serif" font-size="13" font-weight="700">by your prescribing professional.</text>
+  <text x="53" y="504" fill="#556B78" font-family="Arial,sans-serif" font-size="10">Always check the medicine label.</text>
+  <rect x="36" y="550" width="288" height="62" rx="13" fill="#EAF5EF"/>
+  <circle cx="62" cy="581" r="11" fill="#1D6AAC"/>
   <path d="m57 581 4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="83" y="576" fill="#142C4B" font-family="Arial,sans-serif" font-size="12" font-weight="700">Details stay connected</text>
-  <text x="83" y="594" fill="#526A7F" font-family="Arial,sans-serif" font-size="10">A clear view of your next step.</text>
-  <text x="180" y="652" text-anchor="middle" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
+  <text x="83" y="576" fill="#17384F" font-family="Arial,sans-serif" font-size="12" font-weight="700">Details stay connected</text>
+  <text x="83" y="594" fill="#506B7D" font-family="Arial,sans-serif" font-size="10">A clear view of your next step.</text>
+  <text x="180" y="652" text-anchor="middle" fill="#556B78" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
 </svg>
