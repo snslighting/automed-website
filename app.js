@@ -1,213 +1,127 @@
-const REMEDIES = [
-  {
-    id: "headache",
-    symptom: "Headache / Mild Fever",
-    category: "Analgesic (Mock Box)",
-    slot: "A1",
-    color: "#38bdf8",
-    medicine: "ReliefTab 500mg (Mock)",
-    mealRule: "Take after a light meal to avoid stomach irritation.",
-    waterRule: "Drink 1 full glass (250 mL) of water.",
-    dailyLimit: "Max 3 doses in 24 hours (every 6–8 hours).",
-    nextDoseHours: 6,
-    massKg: 0.045,
-  },
-  {
-    id: "sore-throat",
-    symptom: "Sore Throat / Cough",
-    category: "Lozenge (Mock Box)",
-    slot: "A2",
-    color: "#34d399",
-    medicine: "ThroatCalm Lozenges (Mock)",
-    mealRule: "Take between meals; avoid eating or drinking for 15 min after.",
-    waterRule: "Sip warm water before taking; dissolve slowly.",
-    dailyLimit: "Max 4 lozenges per day (every 4–6 hours).",
-    nextDoseHours: 4,
-    massKg: 0.038,
-  },
-  {
-    id: "stomach",
-    symptom: "Stomach Discomfort",
-    category: "Antacid (Mock Box)",
-    slot: "B1",
-    color: "#fbbf24",
-    medicine: "DigestEase Chewables (Mock)",
-    mealRule: "Take 20–30 minutes after meals or at onset of discomfort.",
-    waterRule: "Follow with half a glass (150 mL) of water.",
-    dailyLimit: "Max 4 doses in 24 hours.",
-    nextDoseHours: 6,
-    massKg: 0.052,
-  },
-  {
-    id: "allergy",
-    symptom: "Seasonal Allergy / Sneezing",
-    category: "Antihistamine (Mock Box)",
-    slot: "B2",
-    color: "#a78bfa",
-    medicine: "ClearAir Non-Drowsy (Mock)",
-    mealRule: "Can be taken before or after meals.",
-    waterRule: "Take with 1 full glass (250 mL) of water.",
-    dailyLimit: "Max 1 dose per 24 hours.",
-    nextDoseHours: 24,
-    massKg: 0.032,
-  },
-];
-
-const symptomGrid = document.getElementById("symptom-grid");
-const guidelineBox = document.getElementById("guideline-box");
-const selectedSlotTag = document.getElementById("selected-slot-tag");
-const dispenseBtn = document.getElementById("dispense-btn");
-const reminderBox = document.getElementById("reminder-box");
-const reminderText = document.getElementById("reminder-text");
+const modeTabs = Array.from(document.querySelectorAll(".demo-tab"));
+const prescriptionPanel = document.getElementById("prescription-panel");
+const symptomPanel = document.getElementById("symptom-panel");
+const samplePrescriptionButton = document.getElementById("sample-prescription");
+const symptomButtons = Array.from(document.querySelectorAll("[data-symptom]"));
+const runDemoButton = document.getElementById("run-demo");
+const selectionCopy = document.getElementById("selection-copy");
 const machineStatus = document.getElementById("machine-status");
+const resultHeading = document.getElementById("result-heading");
+const resultCopy = document.getElementById("result-copy");
+const kioskScreenTitle = document.getElementById("kiosk-screen-title");
+const kioskScreenCopy = document.getElementById("kiosk-screen-copy");
+const demoPack = document.getElementById("demo-pack");
 
-const svgLcd = document.getElementById("svg-lcd");
-const svgPower = document.getElementById("svg-power");
-const wifiW1 = document.getElementById("wifi-w1");
-const wifiW2 = document.getElementById("wifi-w2");
-const fallingPacket = document.getElementById("falling-packet");
+let activeMode = "prescription";
+let selectedInput = "";
+let isRunning = false;
 
-const teleSignal = document.getElementById("tele-signal");
-const teleForce = document.getElementById("tele-force");
-const teleTorque = document.getElementById("tele-torque");
-const teleEnergy = document.getElementById("tele-energy");
-
-let selectedRemedy = null;
-let isDispensing = false;
-
-function renderSymptomButtons() {
-  symptomGrid.innerHTML = "";
-  REMEDIES.forEach((item) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "symptom-btn";
-    btn.dataset.id = item.id;
-    btn.innerHTML = `
-      <strong>${item.symptom}</strong>
-      <span>Slot ${item.slot} &bull; ${item.category}</span>
-    `;
-    btn.addEventListener("click", () => selectRemedy(item));
-    symptomGrid.appendChild(btn);
-  });
+function resetPreview() {
+  demoPack.classList.remove("pack-delivered");
+  demoPack.setAttribute("opacity", "0");
+  machineStatus.textContent = "Ready";
+  resultHeading.textContent = "Your next step will appear here.";
+  resultCopy.textContent = "Select a demo path to preview the dispenser.";
+  kioskScreenTitle.textContent = "Ready when you are";
+  kioskScreenCopy.textContent = "Start a sample journey";
+  runDemoButton.textContent = "Start kiosk preview";
 }
 
-function selectRemedy(remedy) {
-  if (isDispensing) return;
-  selectedRemedy = remedy;
+function chooseMode(mode) {
+  activeMode = mode;
+  selectedInput = "";
+  resetPreview();
 
-  document.querySelectorAll(".symptom-btn").forEach((btn) => {
-    btn.classList.toggle("selected", btn.dataset.id === remedy.id);
+  modeTabs.forEach((tab) => {
+    const isActive = tab.dataset.mode === mode;
+    tab.classList.toggle("is-active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
   });
 
-  selectedSlotTag.textContent = `Slot: ${remedy.slot}`;
-  dispenseBtn.disabled = false;
-  reminderBox.hidden = true;
-
-  guidelineBox.innerHTML = `
-    <div class="guideline-title">
-      <h4>${remedy.medicine}</h4>
-      <span class="mono-tag">Slot ${remedy.slot}</span>
-    </div>
-    <ul class="guideline-list">
-      <li><strong>Meals:</strong> ${remedy.mealRule}</li>
-      <li><strong>Water:</strong> ${remedy.waterRule}</li>
-      <li><strong>Daily Limit:</strong> ${remedy.dailyLimit}</li>
-    </ul>
-  `;
+  prescriptionPanel.hidden = mode !== "prescription";
+  symptomPanel.hidden = mode !== "symptom";
+  symptomButtons.forEach((button) => button.classList.remove("is-selected"));
+  runDemoButton.disabled = true;
+  selectionCopy.textContent = mode === "prescription"
+    ? "Choose a sample prescription to begin."
+    : "Choose a demo path to get started.";
 }
 
-function setStatus(text, stateClass = "") {
-  machineStatus.textContent = text;
-  machineStatus.className = "status-pill" + (stateClass ? ` ${stateClass}` : "");
-}
-
-function animateDrop(startY, endY, durationMs) {
-  return new Promise((resolve) => {
-    const startTime = performance.now();
-    function step(now) {
-      const t = Math.min((now - startTime) / durationMs, 1);
-      // Gravity acceleration approximation: y ~ t^2
-      const eased = t * t;
-      const y = startY + (endY - startY) * eased;
-      fallingPacket.setAttribute("y", y.toFixed(1));
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        resolve();
-      }
-    }
-    requestAnimationFrame(step);
+function selectInput(label, sourceButton) {
+  selectedInput = label;
+  resetPreview();
+  symptomButtons.forEach((button) => {
+    const isSelected = button === sourceButton;
+    button.classList.toggle("is-selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
   });
+  selectionCopy.textContent = activeMode === "prescription"
+    ? "Sample prescription selected. Ready for the kiosk preview."
+    : `${label} selected. This preview will show a mock pack only.`;
+  runDemoButton.disabled = false;
 }
 
-async function runDispense() {
-  if (!selectedRemedy || isDispensing) return;
-  isDispensing = true;
-  dispenseBtn.disabled = true;
-  reminderBox.hidden = true;
-
-  const remedy = selectedRemedy;
-  const coil = document.getElementById(`coil-${remedy.slot}`);
-
-  // Step 1: 2.4 GHz Wi-Fi Signal Transmission
-  setStatus("Sending Wi-Fi Signal", "active");
-  svgLcd.textContent = `TX ${remedy.slot}`;
-  wifiW1.setAttribute("opacity", "1");
-  wifiW2.setAttribute("opacity", "0.85");
-  teleSignal.textContent = "2.4 GHz TX";
-
-  await wait(550);
-
-  // Step 2: Motor Effect (F = BIL) & Coil Torque (τ = F × d)
-  setStatus(`Rotating Slot ${remedy.slot}`, "active");
-  svgLcd.textContent = `RUN ${remedy.slot}`;
-  svgPower.textContent = "2.40 W";
-  coil.classList.add("spinning");
-
-  teleForce.textContent = "1.85 N";
-  teleTorque.textContent = "0.028 N·m";
-
-  await wait(1100);
-  coil.classList.remove("spinning");
-
-  // Step 3: Gravitational Energy Transfer (Ep = mgh -> Ek = 1/2 mv^2)
-  setStatus("Dropping Packet", "active");
-  const dropHeightM = remedy.slot.startsWith("A") ? 0.22 : 0.14;
-  const potentialEnergy = remedy.massKg * 9.81 * dropHeightM;
-
-  fallingPacket.setAttribute("fill", remedy.color);
-  fallingPacket.setAttribute("x", remedy.slot.endsWith("1") ? "75" : "175");
-  fallingPacket.setAttribute("y", remedy.slot.startsWith("A") ? "85" : "165");
-  fallingPacket.setAttribute("opacity", "1");
-
-  await animateDrop(remedy.slot.startsWith("A") ? 85 : 165, 245, 500);
-
-  teleEnergy.textContent = `${potentialEnergy.toFixed(3)} J`;
-  svgPower.textContent = "0.25 W";
-  svgLcd.textContent = "DONE";
-  setStatus("Dispensed", "success");
-
-  wifiW1.setAttribute("opacity", "0.35");
-  wifiW2.setAttribute("opacity", "0.25");
-  teleSignal.textContent = "Ack OK";
-
-  // Step 4: Schedule Dosage Reminder
-  const nextTime = new Date(Date.now() + remedy.nextDoseHours * 3600 * 1000);
-  const formattedTime = nextTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  reminderText.textContent = `${remedy.medicine} dispensed from Slot ${remedy.slot}. Next dose reminder scheduled in ${remedy.nextDoseHours}h (around ${formattedTime}).`;
-  reminderBox.hidden = false;
-
-  setTimeout(() => {
-    fallingPacket.setAttribute("opacity", "0");
-  }, 1500);
-
-  isDispensing = false;
-  dispenseBtn.disabled = false;
+function wait(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 }
 
-function wait(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+async function runPreview() {
+  if (!selectedInput || isRunning) return;
+
+  isRunning = true;
+  runDemoButton.disabled = true;
+  runDemoButton.textContent = "Starting preview...";
+  demoPack.classList.remove("pack-delivered");
+  demoPack.setAttribute("opacity", "0");
+  machineStatus.textContent = "Connecting";
+  resultHeading.textContent = "Connecting to the dispenser.";
+  resultCopy.textContent = "A sample journey is starting.";
+  kioskScreenTitle.textContent = "Connecting...";
+  kioskScreenCopy.textContent = "Please wait";
+
+  await wait(600);
+  machineStatus.textContent = "Preparing";
+  resultHeading.textContent = "Preparing a mock pack.";
+  resultCopy.textContent = activeMode === "prescription"
+    ? "The sample prescription is ready for this illustrative preview."
+    : `The ${selectedInput.toLowerCase()} demo is ready for this illustrative preview.`;
+  kioskScreenTitle.textContent = "Preparing your pack";
+  kioskScreenCopy.textContent = "Sample item only";
+
+  await wait(700);
+  machineStatus.textContent = "Complete";
+  resultHeading.textContent = "Your mock pack is ready.";
+  resultCopy.textContent = "This simulated item contains no medicine and is not a recommendation.";
+  kioskScreenTitle.textContent = "Ready to collect";
+  kioskScreenCopy.textContent = "Mock pack delivered";
+  demoPack.setAttribute("opacity", "1");
+  demoPack.classList.add("pack-delivered");
+
+  runDemoButton.textContent = "Run it again";
+  runDemoButton.disabled = false;
+  isRunning = false;
 }
 
-renderSymptomButtons();
-dispenseBtn.addEventListener("click", runDispense);
+modeTabs.forEach((tab) => {
+  tab.addEventListener("click", () => chooseMode(tab.dataset.mode));
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const nextMode = tab.dataset.mode === "prescription" ? "symptom" : "prescription";
+    const nextTab = modeTabs.find((item) => item.dataset.mode === nextMode);
+    chooseMode(nextMode);
+    nextTab.focus();
+  });
+});
+
+samplePrescriptionButton.addEventListener("click", () => {
+  selectInput("Sample prescription", null);
+});
+
+symptomButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", () => selectInput(button.dataset.symptom, button));
+});
+
+runDemoButton.addEventListener("click", runPreview);

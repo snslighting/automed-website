@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" role="img" aria-labelledby="title desc">
+  <title id="title">AutoMed prescription scan app screen</title>
+  <desc id="desc">Illustrative mobile app screen inviting someone to scan a prescription QR code.</desc>
+  <rect x="7" y="7" width="346" height="706" rx="43" fill="#142C4B"/>
+  <rect x="17" y="17" width="326" height="686" rx="35" fill="#F8FAF5"/>
+  <rect x="137" y="24" width="86" height="16" rx="8" fill="#142C4B"/>
+  <text x="39" y="68" fill="#142C4B" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
+  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#142C4B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="42" cy="115" r="17" fill="#DFF274"/>
+  <path d="M42 105v20m-10-10h20" stroke="#142C4B" stroke-width="3" stroke-linecap="round"/>
+  <text x="69" y="120" fill="#142C4B" font-family="Arial,sans-serif" font-size="17" font-weight="700">AutoMed</text>
+  <circle cx="306" cy="114" r="17" fill="#E6ECE8"/>
+  <circle cx="306" cy="109" r="4" fill="#526A7F"/>
+  <path d="M298 120c2-7 14-7 16 0" fill="none" stroke="#526A7F" stroke-width="2" stroke-linecap="round"/>
+  <text x="38" y="183" fill="#2458E8" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">YOUR NEXT STEP</text>
+  <text x="38" y="223" fill="#142C4B" font-family="Arial,sans-serif" font-size="29" font-weight="700">Start with a</text>
+  <text x="38" y="257" fill="#142C4B" font-family="Arial,sans-serif" font-size="29" font-weight="700">prescription.</text>
+  <text x="38" y="288" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">Scan its QR code to begin your</text>
+  <text x="38" y="307" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">AutoMed collection journey.</text>
+  <rect x="36" y="344" width="288" height="240" rx="18" fill="#E8F0E7"/>
+  <rect x="98" y="379" width="164" height="164" rx="8" fill="#FFFFFF"/>
+  <path d="M113 394h45v45h-45zm8 8v29h29v-29zm5 5h19v19h-19zm73-13h45v45h-45zm8 8v29h29v-29zm5 5h19v19h-19zm-99 73h45v45h-45zm8 8v29h29v-29zm5 5h19v19h-19zm59-83h12v12h-12zm0 25h17v12h-17zm-6 28h18v12h-18zm24-14h14v12h-14zm-5 25h13v13h-13zm24 3h18v12h-18zm-49 14h12v15h-12zm20 4h13v13h-13zm-6 22h15v13h-15zm24-11h13v15h-13zm-43 26h15v13h-15zm24 1h18v12h-18zm27 6h12v13h-12z" fill="#142C4B"/>
+  <path d="M87 368v32m0-32h32M273 368v32m0-32h-32M87 554v-32m0 32h32m154 0v-32m0 32h-32" fill="none" stroke="#2458E8" stroke-width="5" stroke-linecap="round"/>
+  <text x="180" y="566" text-anchor="middle" fill="#526A7F" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">ILLUSTRATIVE QR</text>
+  <rect x="36" y="610" width="288" height="54" rx="27" fill="#F26E4F"/>
+  <text x="180" y="643" text-anchor="middle" fill="#142C4B" font-family="Arial,sans-serif" font-size="14" font-weight="700">Scan a prescription</text>
+  <text x="180" y="685" text-anchor="middle" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
+</svg>

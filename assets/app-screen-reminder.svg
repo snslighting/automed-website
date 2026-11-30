@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" role="img" aria-labelledby="title desc">
+  <title id="title">AutoMed prescription reminder app screen</title>
+  <desc id="desc">Illustrative mobile app screen for setting a reminder based on prescription directions.</desc>
+  <rect x="7" y="7" width="346" height="706" rx="43" fill="#142C4B"/>
+  <rect x="17" y="17" width="326" height="686" rx="35" fill="#F8FAF5"/>
+  <rect x="137" y="24" width="86" height="16" rx="8" fill="#142C4B"/>
+  <text x="39" y="68" fill="#142C4B" font-family="Arial,sans-serif" font-size="14" font-weight="700">9:41</text>
+  <path d="M283 57h18m5-5v10m7-13h8v13h-8z" fill="none" stroke="#142C4B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 115h-8m0 0 9-9m-9 9 9 9" fill="none" stroke="#142C4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="67" y="120" fill="#142C4B" font-family="Arial,sans-serif" font-size="16" font-weight="700">Reminders</text>
+  <text x="38" y="180" fill="#2458E8" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">A LITTLE NUDGE</text>
+  <text x="38" y="218" fill="#142C4B" font-family="Arial,sans-serif" font-size="28" font-weight="700">Keep the timing</text>
+  <text x="38" y="250" fill="#142C4B" font-family="Arial,sans-serif" font-size="28" font-weight="700">you choose.</text>
+  <text x="38" y="282" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">Add a reminder that follows the</text>
+  <text x="38" y="301" fill="#526A7F" font-family="Arial,sans-serif" font-size="13">directions on your prescription.</text>
+  <rect x="36" y="337" width="288" height="182" rx="17" fill="#FFFFFF" stroke="#DAE2DA"/>
+  <text x="55" y="369" fill="#142C4B" font-family="Arial,sans-serif" font-size="13" font-weight="700">Your reminder</text>
+  <text x="55" y="389" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">Set it according to your prescription</text>
+  <path d="M55 410h250" stroke="#E1E7E1"/>
+  <circle cx="69" cy="447" r="14" fill="#FCE6DF"/>
+  <path d="M69 438v10l6 4m-6-4-6 3" fill="none" stroke="#142C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="444" fill="#142C4B" font-family="Arial,sans-serif" font-size="12" font-weight="700">Choose a time</text>
+  <text x="95" y="461" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">Your preference, your schedule</text>
+  <path d="M55 484h250" stroke="#E1E7E1"/>
+  <rect x="55" y="537" width="250" height="55" rx="27" fill="#2458E8"/>
+  <text x="180" y="570" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13" font-weight="700">Set a reminder</text>
+  <rect x="36" y="610" width="288" height="49" rx="12" fill="#E7F1EB"/>
+  <text x="180" y="640" text-anchor="middle" fill="#526A7F" font-family="Arial,sans-serif" font-size="10">Illustrative reminder setup only</text>
+  <text x="180" y="681" text-anchor="middle" fill="#6A7B88" font-family="Arial,sans-serif" font-size="10">App screen concept preview</text>
+</svg>
